@@ -33,7 +33,7 @@ var openFolderBitmap; // for restore custom levels
 var nextMapBitmap, prevMapBitmap; // for restore custom levels
 var yesBitmap, noBitmap;
 var coverPageLoad;
-var noCache = "?" + VERSION+ ".20270101neonhd"; //cache-bust for neon theme
+var noCache = "?" + VERSION+ ".20270101citybg"; //cache-bust for neon theme
 
 function showLoadingPage() 
 {
@@ -209,6 +209,17 @@ function preloadResource()
 		{ src: themeImagePath + THEME_NEON + "/over.png"+noCache, id: "over" + THEME_NEON },
 		{ src: themeImagePath + THEME_NEON + "/text.png"+noCache, id: "text" + THEME_NEON },
 		{ src: themeImagePath + THEME_NEON + "/background.png"+noCache, id: "neonBackground" },
+		//Taiwan top-10 city night photos, rotated by level (see CREDITS.md)
+		{ src: themeImagePath + THEME_NEON + "/city-01-taipei.jpg"+noCache,    id: "neonCity0" },
+		{ src: themeImagePath + THEME_NEON + "/city-02-newtaipei.jpg"+noCache, id: "neonCity1" },
+		{ src: themeImagePath + THEME_NEON + "/city-03-taoyuan.jpg"+noCache,   id: "neonCity2" },
+		{ src: themeImagePath + THEME_NEON + "/city-04-taichung.jpg"+noCache,  id: "neonCity3" },
+		{ src: themeImagePath + THEME_NEON + "/city-05-tainan.jpg"+noCache,    id: "neonCity4" },
+		{ src: themeImagePath + THEME_NEON + "/city-06-kaohsiung.jpg"+noCache, id: "neonCity5" },
+		{ src: themeImagePath + THEME_NEON + "/city-07-keelung.jpg"+noCache,   id: "neonCity6" },
+		{ src: themeImagePath + THEME_NEON + "/city-08-hsinchu.jpg"+noCache,   id: "neonCity7" },
+		{ src: themeImagePath + THEME_NEON + "/city-09-chiayi.jpg"+noCache,    id: "neonCity8" },
+		{ src: themeImagePath + THEME_NEON + "/city-10-changhua.jpg"+noCache,  id: "neonCity9" },
 		
 		{ src: "image/eraser.png"+noCache,  id: "eraser" },
 	

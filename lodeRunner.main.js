@@ -153,17 +153,47 @@ function createStage()
 }
 
 var backgroundShape = null;
-var backgroundBitmap = null; //NEON skyline backdrop (2240x1536 asset)
+var backgroundBitmap = null; //NEON city photo backdrop (2240x1536 asset)
+//Taiwan top-10 city night photos (Wikimedia Commons, see
+//image/Theme/NEON/CREDITS.md). Rotated by level: level 1 = Taipei,
+//level 2 = New Taipei, ... level 11 = Taipei again.
+var NEON_CITIES = [
+	{ zh: "台北", en: "Taipei",    credit: "4300streetcar · CC BY 4.0" },
+	{ zh: "新北", en: "New Taipei", credit: "xiangyang17 · CC BY 2.0" },
+	{ zh: "桃園", en: "Taoyuan",   credit: "L. Chang · Public domain" },
+	{ zh: "台中", en: "Taichung",  credit: "曾 成訓 · CC BY 2.0" },
+	{ zh: "台南", en: "Tainan",    credit: "大雄 汪 · CC BY-SA 2.0" },
+	{ zh: "高雄", en: "Kaohsiung", credit: "Peter Lee · CC BY-SA 2.0" },
+	{ zh: "基隆", en: "Keelung",   credit: "Wei-Te Wong · CC BY-SA 2.0" },
+	{ zh: "新竹", en: "Hsinchu",   credit: "Nomad112 · CC BY-SA 4.0" },
+	{ zh: "嘉義", en: "Chiayi",    credit: "Ray Swi-hymn · CC BY-SA 2.0" },
+	{ zh: "彰化", en: "Changhua",  credit: "lienyuan lee · CC BY 3.0" }
+];
+function neonCityIndex()
+{
+	var lv = (typeof curLevel === "number" && curLevel >= 1) ? curLevel : 1;
+	return (lv - 1) % NEON_CITIES.length;
+}
+function neonCityInfo()
+{
+	return NEON_CITIES[neonCityIndex()];
+}
 function drawBackgroundGraphics()
 {
 	if(!backgroundShape) return;
 	var g = backgroundShape.graphics;
 	g.clear();
 	if(curTheme == THEME_NEON && typeof preload != "undefined" && preload &&
-	   preload.getResult && preload.getResult("neonBackground")) {
-		//HD skyline background image, stretched to logical canvas size
+	   preload.getResult && (preload.getResult("neonCity" + neonCityIndex()) ||
+	                         preload.getResult("neonBackground"))) {
+		//city night photo for this level, stretched to logical canvas size;
+		//falls back to the illustrated skyline if the photo is not loaded
+		var cityImg = preload.getResult("neonCity" + neonCityIndex()) ||
+		              preload.getResult("neonBackground");
 		if(!backgroundBitmap)
-			backgroundBitmap = new createjs.Bitmap(preload.getResult("neonBackground"));
+			backgroundBitmap = new createjs.Bitmap(cityImg);
+		else if(backgroundBitmap.image !== cityImg)
+			backgroundBitmap.image = cityImg;
 		backgroundBitmap.setTransform(0, 0, canvasX/2240, canvasY/1536);
 		if(mainStage && !mainStage.contains(backgroundBitmap)) {
 			var idx = mainStage.getChildIndex(backgroundShape);

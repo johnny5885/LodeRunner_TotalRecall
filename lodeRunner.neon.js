@@ -11,14 +11,14 @@
 			score: "分數", level: "關卡", lives: "生命", gold: "金塊",
 			fullscreen: "全螢幕", pixel: "像素", smooth: "平滑", lang: "EN",
 			keys: "方向鍵移動 · Z 挖左 · X 挖右 · Esc 暫停",
-			digL: "挖左", digR: "挖右"
+			digL: "挖左", digR: "挖右", photo: "背景照片"
 		},
 		en: {
 			title: "LODE RUNNER", sub: "TOTAL RECALL",
 			score: "SCORE", level: "LEVEL", lives: "LIVES", gold: "GOLD",
 			fullscreen: "Fullscreen", pixel: "Pixel", smooth: "Smooth", lang: "繁中",
 			keys: "Arrows move · Z dig left · X dig right · Esc pause",
-			digL: "DIG L", digR: "DIG R"
+			digL: "DIG L", digR: "DIG R", photo: "Photo"
 		}
 	};
 	var lang = localStorage.getItem("loderunner_neon_lang") || "zh";
@@ -53,6 +53,7 @@
 		els.langBtn.addEventListener("click", function () { setLang(lang === "zh" ? "en" : "zh"); });
 		els.fsBtn.addEventListener("click", toggleFullscreen);
 		els.keys = el("span", "keys", foot);
+		els.city = el("span", "city", foot);
 		els.gold = el("span", "gold", foot);
 		buildTouch();
 		applyLang();
@@ -160,6 +161,20 @@
 		els.lives.textContent = hearts ? hearts + " " + lives : "—";
 		els.lives.title = s.lives;
 		els.gold.textContent = s.gold + " " + gold;
+		//current city night-photo background (NEON theme only)
+		if (els.city) {
+			var isNeon = (typeof window.THEME_NEON !== "undefined" &&
+			              window.curTheme === window.THEME_NEON);
+			if (isNeon && typeof window.neonCityInfo === "function") {
+				var c = window.neonCityInfo();
+				els.city.textContent = "📍 " + (lang === "zh"
+					? c.zh + " · " + c.en
+					: c.en + " · " + c.zh) +
+					"　" + s.photo + ": " + c.credit + " (Wikimedia Commons)";
+			} else {
+				els.city.textContent = "";
+			}
+		}
 	}
 
 	/* --- high-resolution stage -------------------------------------------
