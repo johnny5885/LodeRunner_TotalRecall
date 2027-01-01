@@ -1083,7 +1083,7 @@ function helpIconClass( _screenX1, _screenY1, _scale, _bitmap)
 
 }
 
-function themeIconClass( _screenX1, _screenY1, _scale, _themeBitmapApple2, _themeBitmapC64)
+function themeIconClass( _screenX1, _screenY1, _scale, _themeBitmapApple2, _themeBitmapC64, _themeBitmapNeon)
 {
 	var border = 4 * _scale;
 	var themeCanvas, stage;
@@ -1176,6 +1176,7 @@ function themeIconClass( _screenX1, _screenY1, _scale, _themeBitmapApple2, _them
 		//change bitmap size
 		_themeBitmapApple2.setTransform(border, border, _scale, _scale);
 		_themeBitmapC64.setTransform(border, border, _scale, _scale);
+		if(_themeBitmapNeon) _themeBitmapNeon.setTransform(border, border, _scale, _scale);
 		
 		themeIcon.set({alpha:0})
 		stage.addChild(themeIcon);
@@ -1187,7 +1188,9 @@ function themeIconClass( _screenX1, _screenY1, _scale, _themeBitmapApple2, _them
 		themeIcon.removeAllChildren();
 		themeIcon.addChild(themeBG);
 		
-		if(curTheme == THEME_APPLE2) {
+		if(curTheme == THEME_NEON && _themeBitmapNeon) {
+			themeIcon.addChild(_themeBitmapNeon);
+		} else if(curTheme == THEME_APPLE2) {
 			themeIcon.addChild(_themeBitmapApple2);
 			//if(showTips) setTimeout(function() {showTipsText("APPLE-II THEME MODE", 2500);}, 50);
 		} else {
@@ -1214,7 +1217,7 @@ function themeIconClass( _screenX1, _screenY1, _scale, _themeBitmapApple2, _them
 	function mouseClick()
 	{
 		if(gameState == GAME_PAUSE || (gameState == GAME_WAITING && playMode != PLAY_EDIT)) return;
-		curTheme = (curTheme == THEME_APPLE2?THEME_C64:THEME_APPLE2);
+		curTheme = themeNameList[(themeNameList.indexOf(curTheme) + 1) % themeNameList.length]; //NEON -> APPLE2 -> C64
 		
 		saveState();
 
@@ -1379,6 +1382,7 @@ function pasteIconClass( _screenX1, _screenY1, _scale, _bitmap)
 
 function changeThemeScreen()
 {
+	if(typeof refreshBackground == "function") refreshBackground();
 	rebuildMap();
 	
 	//Change runner theme

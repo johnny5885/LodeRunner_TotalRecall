@@ -154,6 +154,7 @@ var PLAY_DATA_USERDEF = 999;
 //================================================
 // Define themes string also as theme folder name 
 //================================================
+var THEME_NEON   = "NEON";   //2027 neon arcade theme (default)
 var THEME_APPLE2 = "APPLE2"; 
 var THEME_C64    = "C64";
 

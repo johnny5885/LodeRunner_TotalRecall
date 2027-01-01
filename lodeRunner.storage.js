@@ -532,8 +532,17 @@ function setThemeColor()
 function getThemeMode()
 {
 	var themeName;
-	if((themeName = getStorage(STORAGE_THEME_MODE)) == null)	{
-		themeName = THEME_APPLE2;
+	// One-time migration (2027 neon redesign): existing players with a
+	// stored APPLE2/C64 theme see NEON first; afterwards their manual
+	// theme choice is stored and respected as before.
+	if(getStorage("loderunner_neon_migrated") == null) {
+		setStorage("loderunner_neon_migrated", "1");
+		setThemeMode(THEME_NEON);
+		return THEME_NEON;
+	}
+	if((themeName = getStorage(STORAGE_THEME_MODE)) == null ||
+	   themeNameList.indexOf(themeName) < 0) {
+		themeName = THEME_NEON;
 	}
 	return themeName;
 }

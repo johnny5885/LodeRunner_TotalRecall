@@ -15,6 +15,14 @@ themeColor[THEME_APPLE2] = [
 	"#FF83BB",
 ];
 
+themeColor[THEME_NEON] = [
+	null,     //original neon color (violet solid-block outline)
+	"#38BDF8",
+	"#F472B6",
+	"#FBBF24",
+	"#34D399"
+];
+
 themeColor[THEME_C64] = [
 	null,     //original image color
 	"#DF5050",
@@ -27,7 +35,7 @@ var maxThemeColor = themeColor[THEME_APPLE2].length;
 var themeBaseBitmap = {};
 var curColorId = {};
 var orgImageColor = {};
-var themeNameList = [THEME_APPLE2, THEME_C64];
+var themeNameList = [THEME_NEON, THEME_APPLE2, THEME_C64];
 
 function createBaseBitmapInstance()
 {

@@ -126,7 +126,7 @@ function getShareUrlInfo()
 
 function converLevel2ShareUrl(level, shareMode, creator)
 {
-	var theme =(curTheme == THEME_APPLE2)?1:2;
+	var theme =(curTheme == THEME_C64)?2:1; //NEON shares as apple2 (format only has 1/2)
 	var padingTimes = (3-creator.length%3) % 3;
 	var zipLevel = zipLevelMap(level);
 	var verInfo = `1${shareMode}${theme}   ${creator}${'@'.repeat(padingTimes)}`;

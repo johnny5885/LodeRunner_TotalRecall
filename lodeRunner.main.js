@@ -52,12 +52,12 @@ var playMode = PLAY_CLASSIC;
 var playData = 1; //classic lode runner
 var curTime = 0; //count from 0 to MAX_TIME_COUNT
 
-var backgroundColor = "#250535"; //background color
+var backgroundColor = "#0a1030"; //background color (neon navy)
 
 var playerName = "";
 var playerUId = "";
 
-var curTheme = THEME_APPLE2; //support 2 themes: apple2 & C64
+var curTheme = THEME_NEON; //themes: NEON (default), APPLE2, C64
 
 var dbName = "LodeRunner";
 
@@ -152,12 +152,48 @@ function createStage()
 	mainStage.update();
 }
 
+var backgroundShape = null;
+function drawBackgroundGraphics()
+{
+	if(!backgroundShape) return;
+	var g = backgroundShape.graphics;
+	g.clear();
+	if(curTheme == THEME_NEON) {
+		//deep-blue night sky: gradient, faint grid, deterministic stars
+		g.beginLinearGradientFill(["#131c54", "#070b24", "#03040f"], [0, 0.55, 1],
+			0, 0, 0, canvasY).drawRect(0, 0, canvasX, canvasY).endFill();
+		g.setStrokeStyle(1).beginStroke("rgba(56,189,248,0.05)");
+		for(var gx = tileWScale; gx < canvasX; gx += tileWScale) {
+			g.moveTo(gx, 0).lineTo(gx, canvasY);
+		}
+		for(var gy = tileHScale; gy < canvasY; gy += tileHScale) {
+			g.moveTo(0, gy).lineTo(canvasX, gy);
+		}
+		g.endStroke();
+		var seed = 42;
+		for(var i = 0; i < 160; i++) {
+			seed = (seed * 1103515245 + 12345) % 2147483648;
+			var sx = seed % canvasX;
+			seed = (seed * 1103515245 + 12345) % 2147483648;
+			var sy = seed % Math.max(1, (canvasY - tileHScale * 1.5) | 0);
+			g.beginFill("rgba(147,197,253," + (0.25 + (seed % 50) / 100) + ")")
+			 .drawCircle(sx, sy, Math.max(1, tileScale)).endFill();
+		}
+	} else {
+		g.beginFill("#000000").drawRect(0, 0, canvasX, canvasY).endFill();
+	}
+}
+function refreshBackground()
+{
+	drawBackgroundGraphics();
+	if(mainStage) mainStage.update();
+}
 function setBackground()
 {
 	//set background color
-	var background = new createjs.Shape();
-	background.graphics.beginFill("#000000").drawRect(0, 0, canvasX, canvasY);
-	mainStage.addChild(background);
+	backgroundShape = new createjs.Shape();
+	drawBackgroundGraphics();
+	mainStage.addChild(backgroundShape);
 	document.body.style.background = backgroundColor;
 }
 

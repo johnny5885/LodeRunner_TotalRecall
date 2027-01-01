@@ -140,7 +140,7 @@ function showScoreTable(_playData, _curScoreInfo, _callbackFun, _waitTime)
 	{
 		//set background color
 		var background = new createjs.Shape();
-		background.graphics.beginFill("black").drawRect(0, 0, canvas2.width, canvas2.height);
+		background.graphics.beginFill(curTheme == THEME_NEON ? "#070b24" : "black").drawRect(0, 0, canvas2.width, canvas2.height);
 		scoreStage.addChild(background);
 	}	
 	

@@ -26,20 +26,20 @@ var soundOnIconBitmap, soundOffIconBitmap, soundIconObj;
 var helpIconBitmap, helpIconObj;
 var infoObj, infoIconBitmap, infoIconObj;
 var repeatActionOnIconBitmap, repeatActionOffIconBitmap, repeatActionIconObj;
-var apple2IconBitmap, C64IconBitmap, themeIconObj, themeColorObj;
+var apple2IconBitmap, C64IconBitmap, neonIconBitmap, themeIconObj, themeColorObj;
 var checkBitmap;
 var returnBitmap, select1Bitmap, nextBitmap;
 var openFolderBitmap; // for restore custom levels
 var nextMapBitmap, prevMapBitmap; // for restore custom levels
 var yesBitmap, noBitmap;
 var coverPageLoad;
-var noCache = "?" + VERSION+ ".1051230";
+var noCache = "?" + VERSION+ ".20270101neon"; //cache-bust for neon theme
 
 function showLoadingPage() 
 {
 	var coverPageImages = [
 		{ src: "image/cover.png"+noCache,  id: "cover" },
-		{ src: themeImagePath + THEME_APPLE2 + "/runner.png"+noCache,  id: "runner" }
+		{ src: themeImagePath + THEME_NEON + "/runner.png"+noCache,  id: "runner" }
 	];
 		
 	coverPageLoad = new createjs.LoadQueue(true);
@@ -190,6 +190,24 @@ function preloadResource()
 		{ src: themeImagePath + THEME_C64 + "/over.png"+noCache,    id: "over"  + THEME_C64 },
 		{ src: themeImagePath + THEME_C64 + "/text.png"+noCache,    id: "text"  + THEME_C64 },
 		
+		{ src: themeImagePath + THEME_NEON + "/empty.png"+noCache, id: "empty" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/brick.png"+noCache, id: "brick" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/block.png"+noCache, id: "solid" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/ladder.png"+noCache, id: "ladder" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/rope.png"+noCache, id: "rope" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/trap.png"+noCache, id: "trapBrick" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/hladder.png"+noCache, id: "hladder" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/gold.png"+noCache, id: "gold" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/guard1.png"+noCache, id: "guard1" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/runner1.png"+noCache, id: "runner1" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/runner.png"+noCache, id: "runner" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/guard.png"+noCache, id: "guard" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/redhat.png"+noCache, id: "redhat" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/hole.png"+noCache, id: "hole" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/ground.png"+noCache, id: "ground" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/over.png"+noCache, id: "over" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/text.png"+noCache, id: "text" + THEME_NEON },
+		
 		{ src: "image/eraser.png"+noCache,  id: "eraser" },
 	
 		{ src: "image/help.png"+noCache,    id: "help" },
@@ -223,6 +241,7 @@ function preloadResource()
 		{ src: "image/repeatOn.png"+noCache,  id: "repeatOn" },
 		{ src: "image/repeatOff.png"+noCache, id: "repeatOff" },
 		
+		{ src: "image/neon.png"+noCache,       id: "neon" },
 		{ src: "image/apple2.png"+noCache,     id: "apple2" },
 		{ src: "image/commodore64.png"+noCache,id: "C64" },
 		
@@ -246,6 +265,16 @@ function preloadResource()
 		{ src: themeSoundPath + THEME_C64 + "/down.ogg"+noCache,    id:"down" + THEME_C64},
 		{ src: themeSoundPath + THEME_C64 + "/pass.ogg"+noCache,    id:"pass" + THEME_C64},
 		{ src: themeSoundPath + THEME_C64 + "/trap.ogg"+noCache,    id:"trap" + THEME_C64},
+
+		//NEON theme reuses APPLE2 sounds (no sound/Theme/NEON folder)
+		{ src: themeSoundPath + THEME_APPLE2 + "/born.ogg"+noCache, id:"reborn" + THEME_NEON},
+		{ src: themeSoundPath + THEME_APPLE2 + "/dead.ogg"+noCache, id:"dead" + THEME_NEON},
+		{ src: themeSoundPath + THEME_APPLE2 + "/dig.ogg"+noCache, id:"dig" + THEME_NEON},
+		{ src: themeSoundPath + THEME_APPLE2 + "/getGold.ogg"+noCache, id:"getGold" + THEME_NEON},
+		{ src: themeSoundPath + THEME_APPLE2 + "/fall.ogg"+noCache, id:"fall" + THEME_NEON},
+		{ src: themeSoundPath + THEME_APPLE2 + "/down.ogg"+noCache, id:"down" + THEME_NEON},
+		{ src: themeSoundPath + THEME_APPLE2 + "/pass.ogg"+noCache, id:"pass" + THEME_NEON},
+		{ src: themeSoundPath + THEME_APPLE2 + "/trap.ogg"+noCache, id:"trap" + THEME_NEON},
 
 		{ src: themeSoundPath + THEME_C64 + "/goldFinish1.ogg"+noCache,    id:"goldFinish1"},
 		{ src: themeSoundPath + THEME_C64 + "/goldFinish2.ogg"+noCache,    id:"goldFinish2"},
@@ -413,7 +442,8 @@ function preloadResource()
 		
 		apple2IconBitmap = new createjs.Bitmap(preload.getResult("apple2")); //04/18/2015
 		C64IconBitmap = new createjs.Bitmap(preload.getResult("C64"));
-		themeIconObj = new themeIconClass(screenX1, screenY1, tileScale, apple2IconBitmap, C64IconBitmap);
+		neonIconBitmap = new createjs.Bitmap(preload.getResult("neon"));
+		themeIconObj = new themeIconClass(screenX1, screenY1, tileScale, apple2IconBitmap, C64IconBitmap, neonIconBitmap);
 
 		themeColorObj = new colorSelectorClass(screenX1, screenY1, tileWScale);
 		checkBitmap = new  createjs.Bitmap(preload.getResult("check"));
