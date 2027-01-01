@@ -1368,8 +1368,8 @@ function menuDialog(_titleName, _itemList, _stage, _scale, _closeIconEnable, _cl
 	
 	var CLOSE_ICON_ACTIVE_COLOR = "#ff5050";
 	
-	var screenX1 = _stage.canvas.width;
-	var screenY1 = _stage.canvas.height;
+	var screenX1 = canvasX;
+	var screenY1 = canvasY;
 	
 	var titleTextObj, titleWidth, titleHeight;
 	var	itemText = [], maxItemTextWidth, itemTextHeight;
@@ -1989,8 +1989,8 @@ function levelPassDialog(_level, _getGold, _guardDead, _time, _hiScore,
 		hiScoreNameObj, hiScoreTextObj;
 	
 	var coverBackgroundObj, background1Obj, background2Obj, menuButtonObj;
-	var screenX1 = _stage.canvas.width;
-	var screenY1 = _stage.canvas.height;
+	var screenX1 = canvasX;
+	var screenY1 = canvasY;
 	
 	var menuX, menuY, startX, startY
 	var timeNameX, maxTextSize;
@@ -2360,8 +2360,8 @@ function yesNoDialog(_txtMsg, _yesBitmap, _noBitmap, _stage, _scale, _callBack)
 	var textObj;
 	
 	var coverBackgroundObj, background1Obj, background2Obj;
-	var screenX1 = _stage.canvas.width;
-	var screenY1 = _stage.canvas.height;
+	var screenX1 = canvasX;
+	var screenY1 = canvasY;
 	
 	var buttonX = _yesBitmap.getBounds().width * _scale,
 	   	buttonY = _yesBitmap.getBounds().height * _scale;
@@ -2585,8 +2585,8 @@ function backupDialog(id, _callBackFun)
 	var menuX, menuY;
 	var startX, startY;
 
-	var screenX1 = _stage.canvas.width;
-	var screenY1 = _stage.canvas.height;
+	var screenX1 = canvasX;
+	var screenY1 = canvasY;
 
 	init();
 	
@@ -2932,7 +2932,7 @@ function restoreDialog(id, _callBackFun)
 	function coverParentStage()
 	{
 		coverBackgroundObj = new createjs.Shape();
-		coverBackgroundObj.graphics.beginFill(COVER_BACKGROUND_COLOR).drawRect(0, 0, mainStage.canvas.width, mainStage.canvas.height).endFill();
+		coverBackgroundObj.graphics.beginFill(COVER_BACKGROUND_COLOR).drawRect(0, 0, canvasX, canvasY).endFill();
 		coverBackgroundObj.alpha = 0.6;
 		mainStage.addChild(coverBackgroundObj); // mainStage
 		mainStage.update();

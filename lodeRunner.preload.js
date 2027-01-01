@@ -286,7 +286,7 @@ function preloadResource()
 							  tileScale);
 	runnerSprite.gotoAndPlay();	
 
-	var width = canvas.width - 2*COVER_SIDE_X* tileScale;
+	var width = canvasX - 2*COVER_SIDE_X* tileScale;
 	var height = COVER_PROGRESS_BAR_H * tileScale;
 
 	//Set progress & progressborder size & position
@@ -295,7 +295,7 @@ function preloadResource()
 	progress.y = progressBorder.y = (BASE_SCREEN_Y - COVER_PROGRESS_UNDER_Y) * tileScale;
 	
 	//Set percentTxt position
-	percentTxt.x = (canvas.width - percentTxt.getBounds().width) / 2 | 0;
+	percentTxt.x = (canvasX - percentTxt.getBounds().width) / 2 | 0;
 	percentTxt.y = (BASE_SCREEN_Y - COVER_PROGRESS_UNDER_Y) * tileScale + height/12;  // move percent number Lower
 	
 	mainStage.addChild(runnerSprite, progress, progressBorder, percentTxt);
@@ -310,7 +310,7 @@ function preloadResource()
 		progress.graphics.clear();
 		progress.graphics.beginFill("gold").drawRect(0,0,width*(event.loaded / event.total),height);
 		percentTxt.text = (100*(event.loaded / event.total)|0) + "%";
-		percentTxt.x = (canvas.width - percentTxt.getBounds().width) / 2 | 0;
+		percentTxt.x = (canvasX - percentTxt.getBounds().width) / 2 | 0;
 	}
 
 	function handleComplete(event) 

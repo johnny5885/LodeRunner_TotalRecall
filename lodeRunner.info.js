@@ -286,8 +286,8 @@ function infoMenuClass(_stage, _scale)
 		menuX = maxTextWidth + BORDER_WIDTH * 2;
 		menuY += (TOP_BORDER_SIZE + BOTTOM_BORDER_SIZE);
 		
-		startX = (_stage.canvas.width-menuX)/2|0;
-		startY = (_stage.canvas.height-menuY)/2|0;
+		startX = (canvasX-menuX)/2|0;
+		startY = (canvasY-menuY)/2|0;
 		if(startX < 0) startX = 0; 
 		if(startY < 0) startY = 0;
 	}
@@ -295,7 +295,7 @@ function infoMenuClass(_stage, _scale)
 	function drawBackground()
 	{
 		coverBackground = new createjs.Shape();
-		coverBackground.graphics.beginFill("black").drawRect(0, 0, _stage.canvas.width, _stage.canvas.height).endFill();
+		coverBackground.graphics.beginFill("black").drawRect(0, 0, canvasX, canvasY).endFill();
 		coverBackground.alpha = 0.3;
 		_stage.addChild(coverBackground);		
 	}	

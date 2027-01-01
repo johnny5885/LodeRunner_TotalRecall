@@ -228,7 +228,7 @@ function setCanvasBackground()
 {
 	//set background color
 	var background = new createjs.Shape();
-	background.graphics.beginFill("black").drawRect(0, 0, canvas.width, canvas.height);
+	background.graphics.beginFill("black").drawRect(0, 0, canvasX, canvasY);
 	mainStage.addChild(background);
 	document.body.style.background = backgroundColor;
 }
@@ -381,7 +381,7 @@ function selectTileClick()
 function drawEditLevel()
 {
 	var x = 17.2*(tileWScale+EDIT_PADDING)+EDIT_PADDING;	
-	var y = canvas.height - tileHScale - editBorder;
+	var y = canvasY - tileHScale - editBorder;
 	
 	drawText(x, y, "EDIT", mainStage);	
 	x += 4.3*(tileWScale+EDIT_PADDING);
@@ -392,7 +392,7 @@ function drawEditLevel()
 var editLevelNoObj = [];
 function drawEditLevelNo()
 {
-	var y = canvas.height - tileHScale - editBorder;
+	var y = canvasY - tileHScale - editBorder;
 	
 	for(var i = 0; i < editLevelNoObj.length; i++) 
 		mainStage.removeChild(editLevelNoObj[i]);
@@ -419,7 +419,7 @@ function drawNewButton()
 	var textSting = "NEW";
 	var width = textSting.length * tileWScale;
 	var x = 0.5*(tileWScale+EDIT_PADDING)+EDIT_PADDING;
-	var y = canvas.height - tileHScale - editBorder;
+	var y = canvasY - tileHScale - editBorder;
 	
 	newButton = new createjs.Container();
 
@@ -485,7 +485,7 @@ function drawLoadButton()
 	var textSting = "LOAD";
 	var width = textSting.length * tileWScale;
 	var x = 4*(tileWScale+EDIT_PADDING)+EDIT_PADDING;
-	var y = canvas.height - tileHScale - editBorder;
+	var y = canvasY - tileHScale - editBorder;
 	var saveStateObj;
 	var loadLevelData, loadPlayData;
 	var editGameVersionList = [
@@ -598,7 +598,7 @@ function drawTestButton()
 	
 	var width = textSting.length * tileWScale;
 	var x = 8.5*(tileWScale+EDIT_PADDING)+EDIT_PADDING;
-	var y = canvas.height - tileHScale - editBorder;
+	var y = canvasY - tileHScale - editBorder;
 	
 	testButton = new createjs.Container();
 
@@ -639,7 +639,7 @@ function drawSaveButton()
 	
 	var width = textSting.length * tileWScale;
 	var x = 13*(tileWScale+EDIT_PADDING)+EDIT_PADDING;
-	var y = canvas.height - tileHScale - editBorder;
+	var y = canvasY - tileHScale - editBorder;
 	
 	saveButton = new createjs.Container();
 

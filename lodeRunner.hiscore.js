@@ -395,7 +395,7 @@ function inputPlayerName(_stage, _callbackFun)
 	var textBorder = new createjs.Shape();
 	var textBackground = new createjs.Shape();
 	
-	background.graphics.beginFill("black").drawRect(0, 0, _stage.canvas.width, _stage.canvas.height).endFill();
+	background.graphics.beginFill("black").drawRect(0, 0, canvasX, canvasY).endFill();
 	background.alpha = 0.2;
 	
 	var x = inputBoardX*tileWScale, y = inputBoardY*tileHScale;

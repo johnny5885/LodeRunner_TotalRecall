@@ -23,10 +23,11 @@
 	-->
 	<meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
 	<meta http-equiv="X-UA-Compatible" content="chrome=1, IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 	
 	<link href="lodeRunner.ico"  rel="shortcut icon" >
 	
-	<style>#canvas { position:absolute; left:0; top:0; }</style>
+	<link href="lodeRunner.neon.css" rel="stylesheet" type="text/css">
 
 	<script type="text/javascript" src="lodeRunner.wData.js"></script>
 
@@ -65,9 +66,15 @@
 	<script type="text/javascript" src="lodeRunner.win.js"></script>
 	<script type="text/javascript" src="lodeRunner.share.js"></script>
 </head>
-<body onload="init();">	
-<div class="canvas">
-	<canvas id="canvas" width="960" height="400"></canvas>
+<body onload="init();">
+<div id="neon-shell">
+	<header id="neon-hud"></header>
+	<div id="neon-stage-wrap">
+		<canvas id="canvas" width="960" height="400"></canvas>
+	</div>
+	<footer id="neon-foot"></footer>
 </div>
+<div id="neon-touch"></div>
+<script type="text/javascript" src="lodeRunner.neon.js"></script>
 </body>	
 </html>

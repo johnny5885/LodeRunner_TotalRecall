@@ -146,8 +146,8 @@ function createStage()
 	mainStage = new createjs.Stage(canvas);
 
 	loadingTxt = new createjs.Text(" ", "36px Arial", "#FF0000");
-	loadingTxt.x = (canvas.width - loadingTxt.getBounds().width) / 2 | 0;
-	loadingTxt.y = (canvas.height - loadingTxt.getBounds().height) / 2 | 0;
+	loadingTxt.x = (canvasX - loadingTxt.getBounds().width) / 2 | 0;
+	loadingTxt.y = (canvasY - loadingTxt.getBounds().height) / 2 | 0;
 	mainStage.addChild(loadingTxt);
 	mainStage.update();
 }
@@ -156,7 +156,7 @@ function setBackground()
 {
 	//set background color
 	var background = new createjs.Shape();
-	background.graphics.beginFill("#000000").drawRect(0, 0, canvas.width, canvas.height);
+	background.graphics.beginFill("#000000").drawRect(0, 0, canvasX, canvasY);
 	mainStage.addChild(background);
 	document.body.style.background = backgroundColor;
 }
@@ -891,7 +891,7 @@ function showTipsText(text, time, text1)
 	} else {
 		width = height = 0;
 	}
-	x = tipsText.x = (canvas.width - width) / 2 | 0;
+	x = tipsText.x = (canvasX - width) / 2 | 0;
 	y = tipsText.y = (NO_OF_TILES_Y*tileHScale - height) / 2 | 0;
 	tipsText.shadow = new createjs.Shadow("white", 2, 2, 1);
 	
@@ -918,7 +918,7 @@ function showTipsText(text, time, text1)
 		} else {
 			width = height = 0;
 		}
-		x = tipsText1.x = (canvas.width - width) / 2 | 0;
+		x = tipsText1.x = (canvasX - width) / 2 | 0;
 		y = tipsText1.y = (NO_OF_TILES_Y*tileHScale - height) / 2  + tipsText.getBounds().height*2 | 0;
 		tipsText1.shadow = new createjs.Shadow("white", 2, 2, 1);
 	
