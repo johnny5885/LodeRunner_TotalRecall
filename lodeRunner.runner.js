@@ -348,7 +348,7 @@ function addGold(x, y)
 	
 	map[x][y].base = GOLD_T;
 	tile = map[x][y].bitmap = getThemeBitmap("gold");
-	tile.setTransform(x * tileWScale, y * tileHScale,tileScale, tileScale); //x,y, scaleX, scaleY 
+	tile.setTransform(x * tileWScale, y * tileHScale,themeScale(tileScale), themeScale(tileScale)); //x,y, scaleX, scaleY 
 	mainStage.addChild(tile); 
 	
 	moveSprite2Top(); //reset runner, guard & fill hole object order
@@ -500,7 +500,7 @@ function digHole(action)
 		
 	holeObj.action = ACT_DIGGING;
 	holeObj.pos = { x: x, y: y };
-	holeObj.sprite.setTransform(x * tileWScale, y * tileHScale,tileScale, tileScale);
+	holeObj.sprite.setTransform(x * tileWScale, y * tileHScale,themeScale(tileScale), themeScale(tileScale));
 	
 	digTimeStart = recordCount; //for debug
 	
@@ -613,7 +613,7 @@ function fillHole(x, y)
 	var fillSprite = new createjs.Sprite(holeData, "fillHole");
 	
 	fillSprite.pos = { x:x, y:y }; //save position 11/18/2014
-	fillSprite.setTransform(x * tileWScale, y * tileHScale, tileScale, tileScale);
+	fillSprite.setTransform(x * tileWScale, y * tileHScale, themeScale(tileScale), themeScale(tileScale));
 	
 	if(curAiVersion < 3) {
 		fillSprite.on("animationend", fillComplete, null, false, {obj:fillSprite} );

@@ -1385,8 +1385,9 @@ function changeThemeScreen()
 	if(typeof refreshBackground == "function") refreshBackground();
 	rebuildMap();
 	
-	//Change runner theme
+	//Change runner theme (rescale: NEON frames are 4x source)
 	runner.sprite.spriteSheet = runnerData;
+	runner.sprite.scaleX = runner.sprite.scaleY = themeScale(tileScale);
 	
 	//change guard theme
 	for(var i = 0; i < guardCount; i++) {
@@ -1394,14 +1395,17 @@ function changeThemeScreen()
 			guard[i].sprite.spriteSheet = redhatData;
 		else
 			guard[i].sprite.spriteSheet = guardData;
+		guard[i].sprite.scaleX = guard[i].sprite.scaleY = themeScale(tileScale);
 	}
 	
 	//change holeObj theme
 	holeObj.sprite.spriteSheet = holeData;
+	holeObj.sprite.scaleX = holeObj.sprite.scaleY = themeScale(tileScale);
 	
 	//change fillHoleObj theme
 	for(var i = 0; i < fillHoleObj.length; i++) {
 		fillHoleObj[i].spriteSheet = holeData;
+		fillHoleObj[i].scaleX = fillHoleObj[i].scaleY = themeScale(tileScale);
 	}
 	
 	moveSprite2Top();
@@ -1448,7 +1452,7 @@ function rebuildMap()
 				break;	
 			}
 			mainStage.removeChild(map[x][y].bitmap); //remove old
-			curTile.setTransform(x * tileWScale, y * tileHScale, tileScale, tileScale); //x,y, scaleX, scaleY 
+			curTile.setTransform(x * tileWScale, y * tileHScale, themeScale(tileScale), themeScale(tileScale)); //x,y, scaleX, scaleY 
 			mainStage.addChild(curTile);  //add new
 			map[x][y].bitmap = curTile;   //replace bitmap 
 		}

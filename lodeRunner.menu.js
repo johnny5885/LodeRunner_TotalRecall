@@ -1011,7 +1011,7 @@ function selectDialog(_titleName, _checkBitmap, _levelData, _activeLevel, _scree
 						curTile.stop();	
 						break;	
 					}
-					curTile.setTransform(x * BASE_TILE_X*MAP_SCALE, y * BASE_TILE_Y*MAP_SCALE,MAP_SCALE, MAP_SCALE);
+					curTile.setTransform(x * BASE_TILE_X*MAP_SCALE, y * BASE_TILE_Y*MAP_SCALE,themeScale(MAP_SCALE), themeScale(MAP_SCALE));
 					container.addChild(curTile); 
 				}
 			}	
@@ -3640,7 +3640,7 @@ function restoreDialog(id, _callBackFun)
 					curTile.stop();	
 					break;	
 				}
-				curTile.setTransform(x*BASE_TILE_X*scaleX, y*BASE_TILE_Y*scaleX, scaleX, scaleY);
+				curTile.setTransform(x*BASE_TILE_X*scaleX, y*BASE_TILE_Y*scaleX, themeScale(scaleX), themeScale(scaleY));
 				container.addChild(curTile); 
 			}
 		}	

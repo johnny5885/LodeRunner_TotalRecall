@@ -169,7 +169,7 @@ function showScoreTable(_playData, _curScoreInfo, _callbackFun, _waitTime)
 		//bar 
 		for(var x = 0; x < NO_OF_TILES_X; x++) {
 			barTile = getThemeBitmap("ground");
-			barTile.setTransform(x * tileWScale, 4.5*tileHScale , tileScale, tileScale);
+			barTile.setTransform(x * tileWScale, 4.5*tileHScale , themeScale(tileScale), themeScale(tileScale));
 			scoreStage.addChild(barTile); 
 		}		
 	
@@ -225,7 +225,7 @@ function showScoreTable(_playData, _curScoreInfo, _callbackFun, _waitTime)
 			
 			var pos = getNameStartPos(name.length, recordId);
 			cursor = new createjs.Sprite(textData, "FLASH");
-			cursor.setTransform(pos.x-tileWScale/2, pos.y , tileScale, tileScale);
+			cursor.setTransform(pos.x-tileWScale/2, pos.y , themeScale(tileScale), themeScale(tileScale));
 			scoreStage.addChild(cursor);
 			
 			//copyPlayerName();
@@ -473,7 +473,7 @@ function inputString(_stage, _maxSize, _startX, _startY, _defaultString, _callba
 		inputObj = []; //text object
 			
 		cursor = new createjs.Sprite(textData, "FLASH");
-		cursor.setTransform(_startX, _startY, tileScale, tileScale);
+		cursor.setTransform(_startX, _startY, themeScale(tileScale), themeScale(tileScale));
 		_stage.addChild(cursor);
 			
 		drawString();

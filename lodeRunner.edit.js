@@ -173,7 +173,7 @@ function createEditMap()
 			} else {
 				bitmap = new createjs.Bitmap(baseTile[id].image);
 			}
-			bitmap.scaleX = bitmap.scaleY = tileScale;
+			bitmap.scaleX = bitmap.scaleY = themeScale(tileScale);
 			
 			tile.addChild(backColor, bitmap);
 			tile.x = (tileWScale + EDIT_PADDING) * x+EDIT_PADDING + editStartX;
@@ -293,7 +293,7 @@ function addCursorTile()
 	backColor = new createjs.Shape();
 	backColor.graphics.beginFill("black").drawRect(0, 0, tileWScale, tileHScale).endFill();
 	bitmap = new createjs.Bitmap(actTile.image);
-	bitmap.scaleX = bitmap.scaleY = tileScale;
+	bitmap.scaleX = bitmap.scaleY = themeScale(tileScale);
 				
 	cursorTileObj.addChild(backColor, bitmap);
 	cursorTileObj.alpha = 0;	
@@ -347,7 +347,7 @@ function drawSelectIcon(id, x, y)
 	} else {
 		bitmap = new createjs.Bitmap(baseTile[id].image); //id=2
 	}
-	bitmap.scaleX = bitmap.scaleY = tileScale;
+	bitmap.scaleX = bitmap.scaleY = (id == 0) ? tileScale : themeScale(tileScale); //eraser icon is 1x
 				
 	tile.addChild(border, backColor, bitmap);
 		

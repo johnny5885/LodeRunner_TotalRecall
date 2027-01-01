@@ -153,11 +153,27 @@ function createStage()
 }
 
 var backgroundShape = null;
+var backgroundBitmap = null; //NEON skyline backdrop (2240x1536 asset)
 function drawBackgroundGraphics()
 {
 	if(!backgroundShape) return;
 	var g = backgroundShape.graphics;
 	g.clear();
+	if(curTheme == THEME_NEON && typeof preload != "undefined" && preload &&
+	   preload.getResult && preload.getResult("neonBackground")) {
+		//HD skyline background image, stretched to logical canvas size
+		if(!backgroundBitmap)
+			backgroundBitmap = new createjs.Bitmap(preload.getResult("neonBackground"));
+		backgroundBitmap.setTransform(0, 0, canvasX/2240, canvasY/1536);
+		if(mainStage && !mainStage.contains(backgroundBitmap)) {
+			var idx = mainStage.getChildIndex(backgroundShape);
+			mainStage.addChildAt(backgroundBitmap, idx >= 0 ? idx+1 : 0);
+		}
+		g.beginFill("#070b24").drawRect(0, 0, canvasX, canvasY).endFill();
+		return;
+	}
+	if(backgroundBitmap && mainStage && mainStage.contains(backgroundBitmap))
+		mainStage.removeChild(backgroundBitmap);
 	if(curTheme == THEME_NEON) {
 		//deep-blue night sky: gradient, faint grid, deterministic stars
 		g.beginLinearGradientFill(["#131c54", "#070b24", "#03040f"], [0, 0.55, 1],
@@ -192,8 +208,8 @@ function setBackground()
 {
 	//set background color
 	backgroundShape = new createjs.Shape();
-	drawBackgroundGraphics();
 	mainStage.addChild(backgroundShape);
+	drawBackgroundGraphics(); //adds NEON skyline bitmap above shape if loaded
 	document.body.style.background = backgroundColor;
 }
 
@@ -526,7 +542,7 @@ function buildLevelMap(levelMap)
 				curTile.stop();	
 				break;	
 			}
-			curTile.setTransform(x * tileWScale, y * tileHScale, tileScale, tileScale); //x,y, scaleX, scaleY 
+			curTile.setTransform(x * tileWScale, y * tileHScale, themeScale(tileScale), themeScale(tileScale)); //x,y, scaleX, scaleY 
 			mainStage.addChild(curTile); 
 		}
 	}
@@ -567,7 +583,7 @@ function drawGround()
 	groundTile = [];
 	for(var x = 0; x < NO_OF_TILES_X; x++) {
 		groundTile[x] = getThemeBitmap("ground");
-		groundTile[x].setTransform(x * tileWScale, NO_OF_TILES_Y * tileHScale, tileScale, tileScale);
+		groundTile[x].setTransform(x * tileWScale, NO_OF_TILES_Y * tileHScale, themeScale(tileScale), themeScale(tileScale));
 		mainStage.addChild(groundTile[x]); 
 	}
 }
@@ -843,7 +859,7 @@ function drawText(x, y, str, parentObj, numberType)
 			textTile[i] = new createjs.Sprite(textData, "SPACE");	
 			break;
 		}
-		textTile[i].setTransform(x + i*tileWScale, y, tileScale, tileScale).stop();
+		textTile[i].setTransform(x + i*tileWScale, y, themeScale(tileScale), themeScale(tileScale)).stop();
 		parentObj.addChild(textTile[i]); 
 	}
 	return textTile;	
@@ -1059,22 +1075,22 @@ function gameOverAnimation()
     rectBlock.graphics.beginFill("black");
     rectBlock.graphics.drawRect(-1, -1,bound.width+2, bound.height+2);
 	
-	rectBlock.setTransform(x, y, tileScale, tileScale).set({regX:regX, regY:regY});
+	rectBlock.setTransform(x, y, themeScale(tileScale), themeScale(tileScale)).set({regX:regX, regY:regY});
 	
-	gameOverImage.setTransform(x, y, tileScale, tileScale).set({regX:regX, regY:regY});
+	gameOverImage.setTransform(x, y, themeScale(tileScale), themeScale(tileScale)).set({regX:regX, regY:regY});
 	createjs.Tween.get(gameOverImage)
-			.to({scaleY:-tileScale},80)
-			.to({scaleY:tileScale},80)
-			.to({scaleY:-tileScale},100)
-			.to({scaleY:tileScale},100)
-			.to({scaleY:-tileScale},150)
-			.to({scaleY:tileScale},150)
-			.to({scaleY:-tileScale},300)
-			.to({scaleY:tileScale},300)
-			.to({scaleY:-tileScale},450)
-			.to({scaleY:tileScale},450)
-			.to({scaleY:-tileScale},750)
-			.to({scaleY:tileScale},750)
+			.to({scaleY:-themeScale(tileScale)},80)
+			.to({scaleY:themeScale(tileScale)},80)
+			.to({scaleY:-themeScale(tileScale)},100)
+			.to({scaleY:themeScale(tileScale)},100)
+			.to({scaleY:-themeScale(tileScale)},150)
+			.to({scaleY:themeScale(tileScale)},150)
+			.to({scaleY:-themeScale(tileScale)},300)
+			.to({scaleY:themeScale(tileScale)},300)
+			.to({scaleY:-themeScale(tileScale)},450)
+			.to({scaleY:themeScale(tileScale)},450)
+			.to({scaleY:-themeScale(tileScale)},750)
+			.to({scaleY:themeScale(tileScale)},750)
 			.wait(1500)
 			.call(function(){ if(gameState == GAME_OVER_ANIMATION) gameState = GAME_OVER;});
 	/* 

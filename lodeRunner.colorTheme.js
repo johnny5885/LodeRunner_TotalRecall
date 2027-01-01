@@ -37,6 +37,18 @@ var curColorId = {};
 var orgImageColor = {};
 var themeNameList = [THEME_NEON, THEME_APPLE2, THEME_C64];
 
+//NEON source art is 4x (tile 160x176); APPLE2/C64 stay 1x (40x44).
+//Every theme bitmap/sprite must be scaled by themeScale(baseScale)
+//so display size is identical across themes.
+function themeSrcScale(themeName)
+{
+	return (themeName == THEME_NEON) ? 4 : 1;
+}
+function themeScale(baseScale)
+{
+	return baseScale / themeSrcScale(curTheme);
+}
+
 function createBaseBitmapInstance()
 {
 	for(var i = 0; i < themeNameList.length; i++) {

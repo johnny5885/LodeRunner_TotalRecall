@@ -33,7 +33,7 @@ var openFolderBitmap; // for restore custom levels
 var nextMapBitmap, prevMapBitmap; // for restore custom levels
 var yesBitmap, noBitmap;
 var coverPageLoad;
-var noCache = "?" + VERSION+ ".20270101neon"; //cache-bust for neon theme
+var noCache = "?" + VERSION+ ".20270101neonhd"; //cache-bust for neon theme
 
 function showLoadingPage() 
 {
@@ -60,7 +60,7 @@ function showLoadingPage()
 			addCover2Screen(e.result);
 			break;
 		case "runner":
-			createRunnerSpriteSheet(e.result);
+			createRunnerSpriteSheet(e.result, themeSrcScale(THEME_NEON));
 			break;
 		} 
 	}
@@ -90,12 +90,13 @@ function showLoadingPage()
 	}
 }
 
-function createRunnerSpriteSheet(runnerImage)
+function createRunnerSpriteSheet(runnerImage, srcScale)
 {
+	if(!srcScale) srcScale = themeSrcScale(curTheme);
 	runnerData = new createjs.SpriteSheet({
 		images: [runnerImage],
-		
-		frames: { regX:0, height: BASE_TILE_Y,  regY:0, width: BASE_TILE_X},
+
+		frames: { regX:0, height: BASE_TILE_Y*srcScale,  regY:0, width: BASE_TILE_X*srcScale},
 		
 		animations: { 
 			runRight: [0,2, "runRight", RUNNER_SPEED], 
@@ -207,6 +208,7 @@ function preloadResource()
 		{ src: themeImagePath + THEME_NEON + "/ground.png"+noCache, id: "ground" + THEME_NEON },
 		{ src: themeImagePath + THEME_NEON + "/over.png"+noCache, id: "over" + THEME_NEON },
 		{ src: themeImagePath + THEME_NEON + "/text.png"+noCache, id: "text" + THEME_NEON },
+		{ src: themeImagePath + THEME_NEON + "/background.png"+noCache, id: "neonBackground" },
 		
 		{ src: "image/eraser.png"+noCache,  id: "eraser" },
 	
@@ -309,10 +311,10 @@ function preloadResource()
 	var preloadTicker = createjs.Ticker.on("tick", mainStage);
 
 	//Set runner sprite size & position
-	runnerSprite.setTransform(COVER_SIDE_X* tileScale, 
+	runnerSprite.setTransform(COVER_SIDE_X* tileScale,
 							  (BASE_SCREEN_Y - COVER_RUNNER_UNDER_Y)* tileScale,
-							  tileScale, 
-							  tileScale);
+							  tileScale/themeSrcScale(THEME_NEON),
+							  tileScale/themeSrcScale(THEME_NEON));
 	runnerSprite.gotoAndPlay();	
 
 	var width = canvasX - 2*COVER_SIDE_X* tileScale;
@@ -349,6 +351,7 @@ function preloadResource()
 
 		createSoundInstance();
 		createBaseBitmapInstance(); //9/1/2016
+		if(typeof refreshBackground == "function") refreshBackground(); //NEON skyline bg now loaded
 		setTimeout(clearLoadingInfo, 500);
 	}
 	
@@ -542,35 +545,36 @@ function createPreloadSpriteSheet()
 	guardData = createGuardObj("guard");
 	redhatData = createGuardObj("redhat");
 		
+	var _ss = themeSrcScale(curTheme); //source scale: NEON 4x, others 1x
 	holeData = new createjs.SpriteSheet( {
 		images: [getThemeBitmap("hole").image],
-		
+
 		frames: [
 			//dig hole Left
-			[BASE_TILE_X*0,0,BASE_TILE_X,BASE_TILE_Y*2], //0 [x,y, width, height]
-			[BASE_TILE_X*1,0,BASE_TILE_X,BASE_TILE_Y*2], //1
-			[BASE_TILE_X*2,0,BASE_TILE_X,BASE_TILE_Y*2], //2
-			[BASE_TILE_X*3,0,BASE_TILE_X,BASE_TILE_Y*2], //3
-			[BASE_TILE_X*4,0,BASE_TILE_X,BASE_TILE_Y*2], //4
-			[BASE_TILE_X*5,0,BASE_TILE_X,BASE_TILE_Y*2], //5
-			[BASE_TILE_X*6,0,BASE_TILE_X,BASE_TILE_Y*2], //6
-			[BASE_TILE_X*7,0,BASE_TILE_X,BASE_TILE_Y*2], //7
+			[BASE_TILE_X*_ss*0,0,BASE_TILE_X*_ss,BASE_TILE_Y*_ss*2], //0 [x,y, width, height]
+			[BASE_TILE_X*_ss*1,0,BASE_TILE_X*_ss,BASE_TILE_Y*_ss*2], //1
+			[BASE_TILE_X*_ss*2,0,BASE_TILE_X*_ss,BASE_TILE_Y*_ss*2], //2
+			[BASE_TILE_X*_ss*3,0,BASE_TILE_X*_ss,BASE_TILE_Y*_ss*2], //3
+			[BASE_TILE_X*_ss*4,0,BASE_TILE_X*_ss,BASE_TILE_Y*_ss*2], //4
+			[BASE_TILE_X*_ss*5,0,BASE_TILE_X*_ss,BASE_TILE_Y*_ss*2], //5
+			[BASE_TILE_X*_ss*6,0,BASE_TILE_X*_ss,BASE_TILE_Y*_ss*2], //6
+			[BASE_TILE_X*_ss*7,0,BASE_TILE_X*_ss,BASE_TILE_Y*_ss*2], //7
 			
 			//dig hole right
-			[BASE_TILE_X*0,BASE_TILE_Y*2,BASE_TILE_X,BASE_TILE_Y*2], //08
-			[BASE_TILE_X*1,BASE_TILE_Y*2,BASE_TILE_X,BASE_TILE_Y*2], //09
-			[BASE_TILE_X*2,BASE_TILE_Y*2,BASE_TILE_X,BASE_TILE_Y*2], //10
-			[BASE_TILE_X*3,BASE_TILE_Y*2,BASE_TILE_X,BASE_TILE_Y*2], //11
-			[BASE_TILE_X*4,BASE_TILE_Y*2,BASE_TILE_X,BASE_TILE_Y*2], //12
-			[BASE_TILE_X*5,BASE_TILE_Y*2,BASE_TILE_X,BASE_TILE_Y*2], //13
-			[BASE_TILE_X*6,BASE_TILE_Y*2,BASE_TILE_X,BASE_TILE_Y*2], //14
-			[BASE_TILE_X*7,BASE_TILE_Y*2,BASE_TILE_X,BASE_TILE_Y*2], //15
+			[BASE_TILE_X*_ss*0,BASE_TILE_Y*_ss*2,BASE_TILE_X*_ss,BASE_TILE_Y*_ss*2], //08
+			[BASE_TILE_X*_ss*1,BASE_TILE_Y*_ss*2,BASE_TILE_X*_ss,BASE_TILE_Y*_ss*2], //09
+			[BASE_TILE_X*_ss*2,BASE_TILE_Y*_ss*2,BASE_TILE_X*_ss,BASE_TILE_Y*_ss*2], //10
+			[BASE_TILE_X*_ss*3,BASE_TILE_Y*_ss*2,BASE_TILE_X*_ss,BASE_TILE_Y*_ss*2], //11
+			[BASE_TILE_X*_ss*4,BASE_TILE_Y*_ss*2,BASE_TILE_X*_ss,BASE_TILE_Y*_ss*2], //12
+			[BASE_TILE_X*_ss*5,BASE_TILE_Y*_ss*2,BASE_TILE_X*_ss,BASE_TILE_Y*_ss*2], //13
+			[BASE_TILE_X*_ss*6,BASE_TILE_Y*_ss*2,BASE_TILE_X*_ss,BASE_TILE_Y*_ss*2], //14
+			[BASE_TILE_X*_ss*7,BASE_TILE_Y*_ss*2,BASE_TILE_X*_ss,BASE_TILE_Y*_ss*2], //15
 			
 			//fill hole
-			[BASE_TILE_X*7,BASE_TILE_Y*2,BASE_TILE_X,BASE_TILE_Y], //16
-			[BASE_TILE_X*8,BASE_TILE_Y,  BASE_TILE_X,BASE_TILE_Y], //17
-			[BASE_TILE_X*8,0,            BASE_TILE_X,BASE_TILE_Y], //18
-			[BASE_TILE_X*8,BASE_TILE_Y*3,BASE_TILE_X,BASE_TILE_Y]  //19
+			[BASE_TILE_X*_ss*7,BASE_TILE_Y*_ss*2,BASE_TILE_X*_ss,BASE_TILE_Y*_ss], //16
+			[BASE_TILE_X*_ss*8,BASE_TILE_Y*_ss,  BASE_TILE_X*_ss,BASE_TILE_Y*_ss], //17
+			[BASE_TILE_X*_ss*8,0,            BASE_TILE_X*_ss,BASE_TILE_Y*_ss], //18
+			[BASE_TILE_X*_ss*8,BASE_TILE_Y*_ss*3,BASE_TILE_X*_ss,BASE_TILE_Y*_ss]  //19
 		],	
 		
 		animations: { 
@@ -592,9 +596,9 @@ function createPreloadSpriteSheet()
 	textData = new createjs.SpriteSheet({
 		images: [getThemeBitmap("text").image],
 		
-		frames: {regX:0, height: BASE_TILE_Y,  regY: 0, width: BASE_TILE_X},
-		
-		animations: { 
+		frames: {regX:0, height: BASE_TILE_Y*_ss,  regY: 0, width: BASE_TILE_X*_ss},
+
+		animations: {
 			"N0": 0, "N1": 1, "N2": 2, "N3": 3, "N4": 4, 
 			"N5": 5, "N6": 6, "N7": 7, "N8": 8, "N9": 9,
 			"A": 10, "B": 11, "C": 12, "D": 13, "E": 14, "F": 15, "G": 16, "H": 17,
@@ -618,11 +622,12 @@ function createPreloadSpriteSheet()
 
 function createGuardObj(imageName)
 {
+	var _ss = themeSrcScale(curTheme);
 	var guard = new createjs.SpriteSheet(
 	{
 		images: [getThemeBitmap(imageName).image],
-		
-		frames: {regX:0, height: BASE_TILE_Y,  regY: 0, width: BASE_TILE_X},
+
+		frames: {regX:0, height: BASE_TILE_Y*_ss,  regY: 0, width: BASE_TILE_X*_ss},
 		
 		animations: { 
 			runRight: [0,2,  "runRight", GUARD_SPEED], 
